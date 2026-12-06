@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>bartmannx97 Upload – Anmeldung</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#14001F;color:#f3e9ff;font-family:"Segoe UI",Arial,sans-serif}</style>
+</head>
+<body>
+<p id="m">Anmeldung wird an das Upload-Skript auf deinem PC weitergegeben …</p>
+<script>
+  // Instagram only allows https redirect addresses. This page hands the one-time login code
+  // straight to the upload script running on the user's own PC (127.0.0.1) — nothing is stored here.
+  var q = window.location.search;
+  if (q.indexOf('code=') >= 0 || q.indexOf('error') >= 0) {
+    window.location.replace('http://127.0.0.1:53682/ig' + q);
+  } else {
+    document.getElementById('m').textContent = 'Keine Anmeldung gefunden. Du kannst dieses Fenster schließen.';
+  }
+</script>
+</body>
+</html>
